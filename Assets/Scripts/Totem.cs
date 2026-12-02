@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class Totem : MonoBehaviour
 {
@@ -17,14 +18,16 @@ public class Totem : MonoBehaviour
 
             GameObject item = Instantiate(itemPrefab, itemSpawnPoint.position, itemSpawnPoint.rotation);
             item.tag = "Item";
+            Invoke(nameof(CarregarCena), 2);
+
+
         }
 
-
-
-
-
-
-
-
     }
+
+    private void CarregarCena()
+    {
+        SceneManager.LoadScene("Win");
+    }
+
 }
