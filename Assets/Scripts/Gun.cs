@@ -27,6 +27,8 @@ public class GunClass : MonoBehaviour
 
     [SerializeField] private Camera fpsCam;
     [SerializeField] private GameObject muzzlePrefab;
+    [Tooltip("Socket onde o muzzle nasce. Se vazio, é criado automaticamente no bulletPoint com escala de mundo 1,1,1.")]
+    [SerializeField] private Transform muzzleSocket;
 
     [SerializeField] private AudioClip bulletSound;
     [SerializeField] private float bulletSoundVolume;
@@ -41,6 +43,23 @@ public class GunClass : MonoBehaviour
     {
         bulletsLeft = bulletsInMagazine;
         UpdateText();
+
+        if (muzzleSocket == null)
+        {
+            muzzleSocket = CreateMuzzleSocket();
+        }
+    }
+
+    // Cria um filho do bulletPoint que cancela a escala herdada da arma,
+    // para que o muzzle fique com escala de mundo 1,1,1.
+    private Transform CreateMuzzleSocket()
+    {
+        Transform socket = new GameObject("MuzzleSocket").transform;
+        socket.SetParent(bulletPoint, false);
+
+        Vector3 parentScale = bulletPoint.lossyScale;
+        socket.localScale = new Vector3(1f / parentScale.x, 1f / parentScale.y, 1f / parentScale.z);
+        return socket;
     }
 
 
@@ -84,7 +103,11 @@ public class GunClass : MonoBehaviour
 
     private void Shoot()
     {
-        Instantiate(muzzlePrefab, bulletPoint.position, bulletPoint.rotation);
+        // Muzzle nasce como filho do socket: acompanha a arma e fica com escala 1,1,1.
+        GameObject muzzle = Instantiate(muzzlePrefab, muzzleSocket);
+        muzzle.transform.localPosition = Vector3.zero;
+        muzzle.transform.localRotation = Quaternion.identity;
+        muzzle.transform.localScale = Vector3.one;
         Instantiate(bulletPrefab, bulletPoint.position, GetAimRotation());
 
         float pitch = Random.Range(shootPitch.x, shootPitch.y);

@@ -96,8 +96,10 @@ LightmapSettings:
     m_ExportTrainingData: 0
     m_TrainingDataDestination: TrainingData
     m_LightProbeSampleCountMultiplier: 4
-  m_LightingDataAsset: {fileID: 0}
-  m_LightingSettings: {fileID: 0}
+  m_LightingDataAsset: {fileID: 112000000, guid: 9ea712e35085fd941a16e6ec9b5fb16d,
+    type: 2}
+  m_LightingSettings: {fileID: 4890085278179872738, guid: 0f9666963e69b6647a602b68bf660712,
+    type: 2}
 --- !u!196 &4
 NavMeshSettings:
   serializedVersion: 2
@@ -460,6 +462,68 @@ Transform:
     type: 3}
   m_PrefabInstance: {fileID: 43283115}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &53485367
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 53485369}
+  - component: {fileID: 53485368}
+  m_Layer: 0
+  m_Name: Cutscene
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &53485368
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 53485367}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9ff12ecc793633b4e97436716ee3f22b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  playOnlyOncePerSession: 1
+  skipKey: 32
+  holdToSkip: 0.8
+  titleCity: A CIDADE CAIU
+  subCity: Em poucos dias, as ruas foram tomadas pelos mortos.
+  subZombies1: "Mas esses n\xE3o s\xE3o zumbis comuns..."
+  subZombies2: "Eles <b>atiram</b>. E v\xE3o fazer de tudo pra te impedir."
+  subStreet: Atravesse a cidade. Fique longe da mira deles.
+  titleCure: A CURA
+  subCure: Encontre a seringa.
+  titleMedkit: O MEDKIT
+  subMedkit: "Leve a cura at\xE9 ele e aperte <color=#FFD23F><b>[ E ]</b></color>"
+  titleFinal: SOBREVIVA.
+  streetDriveLength: 60
+  streetCamHeight: 3
+  handheld: 0.6
+  zombieShotClip: {fileID: 0}
+  zombieShotVolume: 0.7
+--- !u!4 &53485369
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 53485367}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &79609606 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 1870005119899516678, guid: f33bd8aee69e15249a8a220953c2e452,
@@ -2971,7 +3035,7 @@ Camera:
     y: 0
     width: 1
     height: 1
-  near clip plane: 0.1
+  near clip plane: 0.01
   far clip plane: 5000
   field of view: 90
   orthographic: 0
@@ -3000,7 +3064,7 @@ Transform:
   m_GameObject: {fileID: 330585543}
   serializedVersion: 2
   m_LocalRotation: {x: -0.00000005601463, y: 0.00000013091031, z: 7.332893e-15, w: 1}
-  m_LocalPosition: {x: 120.1, y: 1.39, z: -365.7}
+  m_LocalPosition: {x: 0.36, y: 1.39, z: 1.85}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -7956,7 +8020,7 @@ Transform:
   m_GameObject: {fileID: 810980223}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 120.1, y: 0.89, z: -366.2}
+  m_LocalPosition: {x: 0.36, y: 0.89, z: 1.35}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -7978,7 +8042,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   controller: {fileID: 810980224}
   gravity: -9.81
-  moveSpeed: 15
+  moveSpeed: 10
   jumpHeight: 2
 --- !u!114 &810980228
 MonoBehaviour:
@@ -8007,6 +8071,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   maxHealth: 100
   healthBarFill: {fileID: 84061437}
+  defeatSceneName: Lose
 --- !u!114 &810980230
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -13414,17 +13479,17 @@ PrefabInstance:
     - target: {fileID: 3571600942262303452, guid: 3f4292c8f76c84248948d3578cc0d529,
         type: 3}
       propertyPath: m_LocalScale.x
-      value: 15
+      value: 11
       objectReference: {fileID: 0}
     - target: {fileID: 3571600942262303452, guid: 3f4292c8f76c84248948d3578cc0d529,
         type: 3}
       propertyPath: m_LocalScale.y
-      value: 15
+      value: 11
       objectReference: {fileID: 0}
     - target: {fileID: 3571600942262303452, guid: 3f4292c8f76c84248948d3578cc0d529,
         type: 3}
       propertyPath: m_LocalScale.z
-      value: 15
+      value: 11
       objectReference: {fileID: 0}
     - target: {fileID: 3571600942262303452, guid: 3f4292c8f76c84248948d3578cc0d529,
         type: 3}
@@ -13439,7 +13504,7 @@ PrefabInstance:
     - target: {fileID: 3571600942262303452, guid: 3f4292c8f76c84248948d3578cc0d529,
         type: 3}
       propertyPath: m_LocalPosition.z
-      value: -361.81
+      value: -361.869
       objectReference: {fileID: 0}
     - target: {fileID: 3571600942262303452, guid: 3f4292c8f76c84248948d3578cc0d529,
         type: 3}
@@ -13475,6 +13540,11 @@ PrefabInstance:
         type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3571600942262303452, guid: 3f4292c8f76c84248948d3578cc0d529,
+        type: 3}
+      propertyPath: m_ConstrainProportionsScale
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 4241036864171991142, guid: 3f4292c8f76c84248948d3578cc0d529,
         type: 3}
@@ -18433,17 +18503,17 @@ PrefabInstance:
     - target: {fileID: 1199740319061665604, guid: 0e0dd4e844b3c3547bde6d35619e9225,
         type: 3}
       propertyPath: m_LocalScale.x
-      value: 15
+      value: 11
       objectReference: {fileID: 0}
     - target: {fileID: 1199740319061665604, guid: 0e0dd4e844b3c3547bde6d35619e9225,
         type: 3}
       propertyPath: m_LocalScale.y
-      value: 15
+      value: 11
       objectReference: {fileID: 0}
     - target: {fileID: 1199740319061665604, guid: 0e0dd4e844b3c3547bde6d35619e9225,
         type: 3}
       propertyPath: m_LocalScale.z
-      value: 15
+      value: 11
       objectReference: {fileID: 0}
     - target: {fileID: 1199740319061665604, guid: 0e0dd4e844b3c3547bde6d35619e9225,
         type: 3}
@@ -18454,6 +18524,11 @@ PrefabInstance:
         type: 3}
       propertyPath: m_LocalPosition.z
       value: 0.002
+      objectReference: {fileID: 0}
+    - target: {fileID: 1199740319061665604, guid: 0e0dd4e844b3c3547bde6d35619e9225,
+        type: 3}
+      propertyPath: m_ConstrainProportionsScale
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 2653255664634220590, guid: 0e0dd4e844b3c3547bde6d35619e9225,
         type: 3}
@@ -19616,7 +19691,7 @@ MonoBehaviour:
   m_Lens:
     FieldOfView: 90
     OrthographicSize: 10
-    NearClipPlane: 0.1
+    NearClipPlane: 0.01
     FarClipPlane: 5000
     Dutch: 0
     ModeOverride: 0
@@ -19641,7 +19716,7 @@ Transform:
   m_GameObject: {fileID: 1958836750}
   serializedVersion: 2
   m_LocalRotation: {x: -0.00000005601463, y: 0.00000013091031, z: 7.332893e-15, w: 1}
-  m_LocalPosition: {x: 120.1, y: 1.39, z: -365.7}
+  m_LocalPosition: {x: 0.36, y: 1.39, z: 1.85}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -22313,3 +22388,4 @@ SceneRoots:
   - {fileID: 1808351144}
   - {fileID: 1688798962}
   - {fileID: 1605274724}
+  - {fileID: 53485369}
